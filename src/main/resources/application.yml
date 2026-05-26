@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ecommerce-monolito
+
+  # PostgreSQL — pedido, pedido_item, pagamento, produto, categoria
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/ecommerce-monolito
+    username: postgres
+    password: senha
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+
+  # Flyway — gerencia todo o schema PostgreSQL
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    baseline-description: "init"
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+
+  # MongoDB — cliente, notificacao
+  data:
+    mongodb:
+      username: usuario
+      password: senha
+      host: localhost
+      port: 27017
+      database: ecommerce-monolito
+      authentication-database: admin
+
+  # Email (Maildev para desenvolvimento)
+  mail:
+    host: localhost
+    port: 1025
+    username: usuario
+    password: senha
+    properties:
+      mail:
+        smtp:
+          trust: "*"
+        auth: true
+        starttls:
+          enabled: true
+        connectiontimeout: 5000
+        timeout: 3000
+        writetimeout: 5000

@@ -1,0 +1,26 @@
+package com.ecommerce.pedido.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+@Entity
+@NoArgsConstructor
+@Table(name = "pedido_item")
+public class PedidoItem {
+
+    @Id
+    @GeneratedValue
+    private Integer id;
+    @ManyToOne
+    @JoinColumn(name = "pedido_id")
+    private Pedido pedido;
+    private Integer produtoId;
+    private Integer quantidade;
+    private BigDecimal preco;
+}
